@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreelanceHub — Find Expert Freelancers</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- ─── Navigation ─────────────────────────────────────── -->
+  <nav class="nav">
+    <div class="nav-logo">Freelance<span>Hub</span></div>
+    <div class="nav-links">
+      <a class="nav-link active" data-page="home-page">Home</a>
+      <a class="nav-link" data-page="services-page">Services</a>
+      <a class="nav-link" data-page="dashboard-page">Dashboard</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- HOME PAGE                                               -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="home-page" class="page active">
+
+    <section class="hero">
+      <div class="hero-badge">✦ The Freelance Marketplace</div>
+      <h1>Hire <em>top talent</em> for your next project</h1>
+      <p>Browse expert freelancers across design, development, marketing and more. Start in minutes.</p>
+      <div class="hero-cta">
+        <button id="hero-browse-btn" class="btn btn-primary">Browse Services →</button>
+        <button id="hero-dashboard-btn" class="btn btn-outline">My Dashboard</button>
+      </div>
+    </section>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-val">2.4K+</div>
+        <div class="stat-label">Active Freelancers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">18K+</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">4.8★</div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">99%</div>
+        <div class="stat-label">Satisfaction Rate</div>
+      </div>
+    </div>
+
+    <section class="categories-section">
+      <h2 class="section-title">Browse by <span>Category</span></h2>
+      <div id="categories-grid" class="categories-grid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- SERVICES PAGE                                           -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="services-page" class="page">
+    <div class="services-page">
+
+      <div class="services-header">
+        <h2>All Services</h2>
+        <span id="results-count" class="results-count"></span>
+      </div>
+
+      <!-- Drop Zones for Drag & Drop -->
+      <div class="drop-zones">
+        <div id="drop-save" class="drop-zone">
+          <div class="drop-zone-icon">♡</div>
+          <div class="drop-zone-label">Drop here to Save</div>
+        </div>
+        <div id="drop-hire" class="drop-zone hire-zone">
+          <div class="drop-zone-icon">💼</div>
+          <div class="drop-zone-label">Drop here to Hire</div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input id="search-input" class="search-input" type="text" placeholder="Search services, sellers…" />
+        </div>
+        <div class="filters-row">
+          <select id="filter-category" class="filter-select">
+            <option value="">All Categories</option>
+          </select>
+          <select id="filter-price" class="filter-select">
+            <option value="">Any Price</option>
+            <option value="200">Under $200</option>
+            <option value="500">Under $500</option>
+            <option value="800">Under $800</option>
+            <option value="1200">Under $1,200</option>
+          </select>
+          <select id="filter-rating" class="filter-select">
+            <option value="">Any Rating</option>
+            <option value="4.5">4.5+</option>
+            <option value="4.7">4.7+</option>
+            <option value="4.8">4.8+</option>
+            <option value="4.9">4.9+</option>
+          </select>
+          <select id="sort-by" class="filter-select">
+            <option value="">Sort By</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="rating-desc">Rating: Best First</option>
+            <option value="rating-asc">Rating: Lowest First</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Services Grid -->
+      <div id="services-grid" class="services-grid">
+        <div class="loading"><div class="spinner"></div> Loading services…</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- DASHBOARD PAGE                                          -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="dashboard-page" class="page">
+    <div class="dashboard-page">
+
+      <div class="dashboard-header">
+        <h2>Your Dashboard</h2>
+        <p>Manage your saved and hired services.</p>
+      </div>
+
+      <div class="dashboard-stats">
+        <div class="dash-stat">
+          <div class="dash-stat-val" id="dash-saved-count">0</div>
+          <div class="dash-stat-label">Saved Services</div>
+        </div>
+        <div class="dash-stat">
+          <div class="dash-stat-val" id="dash-hired-count">0</div>
+          <div class="dash-stat-label">Hired Services</div>
+        </div>
+        <div class="dash-stat">
+          <div class="dash-stat-val" id="dash-total-spend">$0</div>
+          <div class="dash-stat-label">Total Invested</div>
+        </div>
+      </div>
+
+      <!-- Saved Section -->
+      <div class="dashboard-section">
+        <h3>Saved Services <span id="saved-badge" class="badge-count">0</span></h3>
+        <div id="saved-list" class="dash-list">
+          <div class="empty-state">
+            <div class="empty-icon">♡</div>
+            <div class="empty-text">No saved services yet.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hired Section -->
+      <div class="dashboard-section">
+        <h3>Hired Services <span id="hired-badge" class="badge-count hired-badge-count">0</span></h3>
+        <div id="hired-list" class="dash-list">
+          <div class="empty-state">
+            <div class="empty-icon">💼</div>
+            <div class="empty-text">No hired services yet.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- SERVICE DETAIL MODAL                                    -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="service-modal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="modal-title"></div>
+        <button class="modal-close" onclick="closeModal('service-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-category" id="modal-category"></div>
+        <p class="modal-desc" id="modal-desc"></p>
+        <div class="modal-meta">
+          <div class="modal-meta-item">
+            <div class="modal-meta-label">Seller</div>
+            <div class="modal-meta-val" id="modal-seller"></div>
+          </div>
+          <div class="modal-meta-item">
+            <div class="modal-meta-label">Price</div>
+            <div class="modal-meta-val" id="modal-price"></div>
+          </div>
+          <div class="modal-meta-item">
+            <div class="modal-meta-label">Rating</div>
+            <div class="modal-meta-val" id="modal-rating"></div>
+          </div>
+          <div class="modal-meta-item">
+            <div class="modal-meta-label">Delivery</div>
+            <div class="modal-meta-val" id="modal-delivery"></div>
+          </div>
+        </div>
+        <div class="modal-tags" id="modal-tags"></div>
+      </div>
+      <div class="modal-actions">
+        <button id="modal-save-btn" class="btn btn-save">♡ Save</button>
+        <button id="modal-hire-btn" class="btn btn-hire">💼 Hire Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- CONFIRM MODAL                                           -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="confirm-modal" class="modal-overlay">
+    <div class="modal confirm-modal">
+      <div class="modal-header">
+        <div class="modal-title">Confirm Hire</div>
+        <button class="modal-close" onclick="closeModal('confirm-modal')">✕</button>
+      </div>
+      <div class="confirm-body">
+        <div class="confirm-icon">💼</div>
+        <p class="confirm-message">
+          You're about to hire<br />
+          <strong id="confirm-title"></strong><br />
+          for <strong id="confirm-price"></strong>.<br /><br />
+          This action is simulated — no real payment will be charged.
+        </p>
+      </div>
+      <div class="confirm-actions">
+        <button id="confirm-no-btn" class="btn btn-outline">Cancel</button>
+        <button id="confirm-yes-btn" class="btn btn-hire">Confirm Hire</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
